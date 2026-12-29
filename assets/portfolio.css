@@ -1,8 +1,8 @@
 *{box-sizing:border-box}
 :root{--ink:#f5f4ef;--soft:#bdbcc5;--line:#343339;--accent:#b2a5ff;scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:#0b0b0d;color:var(--ink);font:16px/1.8 "Microsoft YaHei","PingFang SC",sans-serif}
-h1,h2,h3,h4,p{margin:0}
-h1,h2,h3,h4{line-height:1.38;text-wrap:balance}
+h1,h2,h3,h4,h5,p{margin:0}
+h1,h2,h3,h4,h5{line-height:1.38;text-wrap:balance}
 p,time{color:var(--soft)}
 a{color:inherit;text-decoration:none}
 a:hover,summary:hover{color:var(--accent)}
@@ -33,25 +33,20 @@ h1 span{display:block;color:#cbc2ff}
 .block{padding:76px 0}
 h2{font-size:36px}
 h2 small{display:block;margin-bottom:8px}
-.case,.jobs article,.tools{display:grid;gap:36px}
-.case{grid-template-columns:32% 1fr;padding:44px 0;border-top:1px solid var(--line)}
-.case:first-of-type,.jobs{margin-top:34px}
-.case:last-child{padding-bottom:0}
-h3{font-size:25px;margin:9px 0}
-.date,time,.note,.jobs span,details p{font-size:14px}
-h4{font-size:19px;margin-bottom:6px}
-h4 span{font-size:14px;font-weight:400;color:var(--accent);margin-left:10px}
-p+h4{margin-top:26px}
-.case a{color:var(--accent)}
-.flow{display:flex;gap:12px;align-items:center;font-size:14px;margin:16px 0 6px;flex-wrap:wrap}
-.flow b{color:var(--accent)}
-.flow span+span:before{content:"→";color:var(--accent);margin-right:12px}
-.band{background:#19181f}
-.tools{grid-template-columns:1fr 1fr;margin-top:36px;gap:8%}
-.jobs article{grid-template-columns:22% 30% 1fr;gap:10px;border-top:1px solid var(--line);padding:22px 0}
-.jobs h3,details h3,footer h2{font-size:19px;margin:0}
-.jobs span{display:block}
-.history{padding-bottom:30px}
+.job{display:grid;grid-template-columns:30% 1fr;gap:42px;padding:42px 0;border-top:1px solid var(--line)}
+.job:first-of-type{margin-top:32px}
+.job:last-child{padding-bottom:0}
+.employer{align-self:start;position:sticky;top:108px}
+h3{font-size:24px;margin:7px 0}
+.date{color:var(--accent);font:600 15px/1.6 Arial,"Microsoft YaHei",sans-serif}
+.project+.project{border-top:1px solid var(--line);padding-top:32px;margin-top:32px}
+h4,h5{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 14px}
+h4{font-size:23px;margin-bottom:10px}
+h4 time{margin-left:auto;font-size:14px;font-weight:400}
+h5{font-size:18px;margin:24px 0 5px}
+.project span{color:var(--accent);font-size:14px;font-weight:500}
+details h3,footer h2{font-size:19px;margin:0}
+details p{font-size:14px}
 details{border-block:1px solid var(--line);padding:22px 0}
 summary{cursor:pointer;font-weight:600}
 summary small{margin-left:14px;color:var(--soft)}
@@ -64,8 +59,7 @@ footer>a{margin-left:auto;font-size:14px}
 @media(max-width:960px){
   .wrap{width:90%}
   .metrics a{padding:0 6%}
-  .case{grid-template-columns:29% 1fr;gap:24px}
-  .jobs article{grid-template-columns:24% 30% 1fr}
+  .job{grid-template-columns:31% 1fr;gap:24px}
   nav{gap:15px}
   h1{font-size:56px}
   h3{font-size:22px}
@@ -87,15 +81,14 @@ footer>a{margin-left:auto;font-size:14px}
   .metrics a:last-child{padding-right:0}
   .block{padding:44px 0}
   h2{font-size:27px}
-  .case,.tools,.jobs article,.student{grid-template-columns:1fr;gap:20px}
-  .case{padding:28px 0}
+  .job,.student{grid-template-columns:1fr;gap:22px}
+  .job{padding:30px 0}
+  .employer{position:static}
   h3{margin:5px 0}
-  h4{font-size:17px}
-  .flow{gap:6px;font-size:13px}
-  .flow b{width:100%}
-  .flow span+span:before{margin-right:6px}
-  .jobs article{gap:6px}
-  .history{padding-bottom:14px}
+  h4{font-size:19px}
+  h5{font-size:17px;margin-top:18px}
+  .project span,h4 time{font-size:13px}
+  h4,h5{column-gap:9px}
   footer{gap:12px;flex-wrap:wrap;padding:32px 0;font-size:14px}
   summary small{display:block;margin:4px 0 0 17px}
 }
@@ -104,12 +97,10 @@ footer>a{margin-left:auto;font-size:14px}
 @page{size:A4;margin:12mm 14mm}
 @media print{
   :root{--ink:#16151b;--soft:#34343c;--line:#d6d6dc;--accent:#503ba8}
-  body{font-size:10pt;line-height:1.52;background:white}
+  body{font-size:10.5pt;line-height:1.62;background:white}
   header,.actions,.hero:before,footer,details,h2 small,.metrics{display:none}
-  .flow,.note{font-size:9.5pt;margin:4px 0}
-  .flow b{width:auto}
   .wrap{width:100%}
-  .hero,.band{padding:0;min-height:0;background:none;display:block;isolation:auto}
+  .hero{padding:0;min-height:0;background:none;display:block;isolation:auto}
   .label{font-size:14pt}
   h1{font-size:18pt;margin:2px 0}
   h1 span{display:inline;color:inherit}
@@ -119,14 +110,16 @@ footer>a{margin-left:auto;font-size:14px}
   .intro br{display:none}
   .block{padding:18px 0 0}
   h2{font-size:14pt;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:3px}
-  .case,.jobs article{grid-template-columns:24% 1fr;gap:12px;border:0;padding:10px 0 0}
-  .case:first-of-type,.jobs{margin:0}
-  .date,time,.jobs span,.meta,h4 span{font-size:9pt}
-  .case h3,h3,.jobs h3{font-size:11pt;margin:2px 0}
-  h4,.case h4+p{display:inline;font-size:10pt}
-  .case h4:before{content:"";display:block;margin-top:4px}
-  h4 span{margin:0 3px}
-  h4:after{content:"｜";color:var(--line)}
-  .tools{margin-top:9px;gap:25px}
-  .jobs article{grid-template-columns:22% 29% 1fr;padding-top:6px}
+  .job{display:block;padding:18px 0 0;border:0}
+  .job:first-of-type{margin:0}
+  .employer{position:static;display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .employer h3{order:-1;font-size:12pt;margin:0}
+  .employer .date{order:1;margin-left:auto;font-size:10pt}
+  .project+.project{margin-top:10px;padding-top:8px}
+  h4{font-size:11pt;margin:0 0 3px}
+  h4 time,.project span{font-size:9.5pt}
+  h5,h5+p{display:inline;font-size:10.5pt}
+  h5:before{content:"";display:block;margin-top:6px}
+  h5 span{margin-left:6px}
+  h5:after{content:"｜";color:var(--line)}
 }
