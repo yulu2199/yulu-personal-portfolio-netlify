@@ -53,13 +53,12 @@ Error generating stack: `+u.message+`
     time:"2025.06 至今",
     detail:b.jsxs("section",{children:[
       b.jsx("p",{className:"role",children:"在研项目 · 2026.06 至 2026.12"}),
-      b.jsxs("p",{children:[b.jsx("strong",{children:"系统策划｜"}),"设计聊天与社交动作系统，梳理双人互动从邀请、响应到同步播放及中断的完整流程。"]}),
-      b.jsxs("p",{children:[b.jsx("strong",{children:"交互落地｜"}),"参与地图、任务、家园等 7 个模块的策划与界面实现，统一 UE 界面组件复用和数据绑定规范。"]}),
+      b.jsxs("p",{children:[b.jsx("strong",{children:"系统开发｜"}),"设计聊天与社交动作系统，梳理双人互动从邀请到同步播放及中断的流程，协调程序、美术与测试完成聊天系统阶段验收。"]}),
+      b.jsxs("p",{children:[b.jsx("strong",{children:"交互设计落地｜"}),"参与地图、任务、家园等 7 个模块的交互设计，负责界面与动效的提需、落地验收及质量把控，推动通用奖励展示优化通过验收。"]}),
       b.jsxs("p",{children:[b.jsx("strong",{children:"AI 工具流规范搭建｜"}),"制定 AI 辅助界面拼接规范，维护界面资源导入与迭代工作流。"]}),
       b.jsxs("p",{children:[b.jsx("strong",{children:"UI 需求对接｜"}),"与 UI 团队交接需求，协调界面需求优先级与排期，跟进外包图标制作与交付。"]}),
-      b.jsxs("p",{children:[b.jsx("strong",{children:"协作验收｜"}),"协调程序、美术与测试，完成聊天系统阶段验收，推动通用奖励展示优化通过验收。"]}),
       b.jsx("p",{className:"role",style:{marginTop:24},children:"《晶核》已上线项目 · 2025.06 至 2026.06"}),
-      b.jsxs("p",{children:[b.jsx("strong",{children:"系统交互｜"}),"负责师徒系统的交互设计、界面表现验收与后续维护。"]}),
+      b.jsxs("p",{children:[b.jsx("strong",{children:"负责全新系统：师徒系统｜"}),"承担交互设计、界面表现验收与后续维护。"]}),
       b.jsxs("p",{children:[b.jsx("strong",{children:"联动活动｜"}),"负责大型攻壳联动主题活动的资源协调与三端交互设计，跟进界面表现落地并完成验收。"]}),
       b.jsxs("p",{children:[b.jsx("strong",{children:"商业化维护｜"}),"负责宠物、载具、圣物箱等商业化内容的维护与资源管理。"]}),
       b.jsxs("p",{children:[b.jsx("strong",{children:"工作流优化｜"}),"利用 Web Coding 开发配表、图集等资源管理工具，减少重复操作，提升资源配置效率。"]})
